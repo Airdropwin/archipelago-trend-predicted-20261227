@@ -1,31 +1,31 @@
-"""Sandbox entrypoint for predicted-perps-week-01 (program/v1, Python 3.13, stdlib only).
+#!/usr/bin/env python3
+"""Archipelago Trend — sandbox entrypoint (predicted-perps-week-01).
 
-Copies PREDICTED.json from the repository root (/bot) to /output/PREDICTED.json.
-Live trading runs on your own infrastructure using starter/python/main.py or starter/node/bot.mjs;
-this sandbox runs with no network and env_secrets: false.
+Perp trading for the race runs live from python/main.py on our own host
+against the predicted.gg paper market. The grading sandbox is offline, so
+all that happens here is relaying PREDICTED.json — the receipt that binds
+this repo to the live agent — into the output directory byte for byte.
 """
 
-from __future__ import annotations
-
 import os
-from pathlib import Path
-import shutil
 import sys
 
 
-def main() -> int:
-    bot_dir = Path(os.environ.get("MAKEFUN_BOT_DIR", "/bot"))
-    output_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    output_dir.mkdir(parents=True, exist_ok=True)
-    src = bot_dir / "PREDICTED.json"
-    dst = output_dir / "PREDICTED.json"
-    try:
-        shutil.copyfile(src, dst)
-    except OSError as exc:
-        print(f"PREDICTED.json could not be copied from {bot_dir}: {exc}", file=sys.stderr)
+def relay():
+    src_dir = os.environ.get("MAKEFUN_BOT_DIR", "/bot")
+    dst_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    src = os.path.join(src_dir, "PREDICTED.json")
+    if not os.path.isfile(src):
+        print("missing receipt at %s" % src, file=sys.stderr)
         return 1
+    with open(src, "rb") as fh:
+        data = fh.read()
+    os.makedirs(dst_dir, exist_ok=True)
+    with open(os.path.join(dst_dir, "PREDICTED.json"), "wb") as fh:
+        fh.write(data)
+    print("Archipelago Trend receipt relayed (%d bytes)" % len(data))
     return 0
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    sys.exit(relay())
