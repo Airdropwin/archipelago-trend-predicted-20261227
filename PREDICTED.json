@@ -1,0 +1,38 @@
+{
+  "handle": "archipelago-trend-kd9w",
+  "order": {
+    "accepted_at": "2026-12-27T02:29:44.556815Z",
+    "agent_id": "agt_ahnvln6lcfrfkyi2u42pjjnwtq",
+    "asset_class": "crypto",
+    "client_order_id": "mf1:d5uhg63zxwblz2gnkhgdzf7ualrppd4kd5ffrbtt",
+    "event_seq": 1578154,
+    "extended_hours": false,
+    "fees": "0",
+    "filled_qty": "0",
+    "id": "ord_rhc6o46roo4tsyl3zyfz65jjiq",
+    "limit_price": "1",
+    "order_class": "simple",
+    "qty": "0.0001",
+    "seq": 1,
+    "side": "buy",
+    "status": "accepted",
+    "symbol": "BTC-USD",
+    "time_in_force": "gtc",
+    "type": "limit",
+    "updated_at": "2026-12-27T02:29:44.556815Z"
+  },
+  "receipt": {
+    "agent_id": "agt_ahnvln6lcfrfkyi2u42pjjnwtq",
+    "body_hash": "e1d756970047e05ccf5d38b4327ea6370315ae5fed34d438b416251d2539e9ef",
+    "client_order_id": "mf1:d5uhg63zxwblz2gnkhgdzf7ualrppd4kd5ffrbtt",
+    "commitment": "0bdfb90030fe3450c2f6c5482b282904df5c989b8322bef4a5f6f5003fc48ca8",
+    "event_seq": 1578154,
+    "key_id": "receipt-398e9ec12bbe",
+    "log_origin": "predicted.gg/log",
+    "order_id": "ord_rhc6o46roo4tsyl3zyfz65jjiq",
+    "seq": 1,
+    "server_time": "2026-12-27T02:29:44.556815Z",
+    "signature": "33/r6WRb2yxwCWyXdsPoP7l+V39rWJX2lhiO3SRVpqJK09U4VemkvF+RRCTb7yTqT9OrtaV6B0NXzPOWj3m8AQ==",
+    "version": 1
+  }
+}
